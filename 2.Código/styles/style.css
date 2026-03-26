@@ -1,0 +1,250 @@
+/* Reseta as margens padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #2a2a2a; /* Fundo escuro simulando a parede/mesa */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: sans-serif;
+}
+
+/* Simula a tela da Echo Show */
+.dashboard {
+    width: 800px;
+    height: 480px;
+    background-color: #000000; /* Fundo da tela */
+    border: 15px solid #111; /* Borda física do aparelho */
+    border-radius: 40px; /* Bordas arredondadas do seu desenho */
+    padding: 25px;
+    
+    /* A mágica do layout: Divide em 2 colunas */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* "1fr" significa fração. Dividido igualmente. */
+    gap: 20px; /* Espaço entre as colunas */
+}
+
+/* Estrutura das Colunas */
+.coluna-esquerda {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espaço entre os cards da esquerda */
+}
+
+.coluna-direita {
+    display: flex; /* Faz o card de música esticar até o fim */
+}
+
+/* Estilo base para todos os quadrados/retângulos */
+.card {
+    background-color: #1e1e1e; /* Cor neutra para você enxergar os blocos */
+    border: 3px solid #333; /* Borda similar ao seu desenho */
+    border-radius: 20px;
+    color: white;
+    
+    /* Centraliza o texto dentro dos cards */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Atualizando o card principal para colocar itens lado a lado */
+.dia-clima {
+    flex-direction: row; /* Coloca os blocos em linha */
+    justify-content: space-around; /* Espalha eles dentro do card */
+    align-items: center;
+}
+
+/* Agrupamento do relógio */
+.info-data-hora {
+    display: flex;
+    flex-direction: column;
+    gap: 90px;
+}
+
+/* Agrupamento do clima */
+.info-clima {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza o ícone com o texto */
+    gap: 10px;
+}
+
+/* Estilos visuais do clima */
+.temperatura {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00a8e8; /* Azulzinho para dar destaque */
+}
+
+.icone-gigante {
+    font-size: 48px;
+    color: #ffffff;
+}/* Atualizando o card principal para colocar itens lado a lado */
+.dia-clima {
+    flex-direction: row; /* Coloca os blocos em linha */
+    justify-content: space-around; /* Espalha eles dentro do card */
+    align-items: center;
+}
+
+/* Agrupamento do relógio */
+.info-data-hora {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Agrupamento do clima */
+.info-clima {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza o ícone com o texto */
+    gap: 10px;
+}
+
+/* Estilos visuais do clima */
+.temperatura {
+    font-size: 30px;
+    font-weight: bold;
+    color: #00a8e8; /* Azulzinho para dar destaque */
+}
+.hora {
+    font-size: 90px;
+}
+.data{
+    font-size: 20px;
+}
+
+.icone-gigante {
+    font-size: 30px;
+    color: #ffffff;
+}
+
+.container-botoes {
+    display: flex;
+    gap: 15px;
+    height: 110px; /* Altura fixa para os botões quadrados */
+}
+
+/* 1. Ajustando o botão para o ícone ficar em cima do texto */
+.botao {
+    flex: 1; /* <-- ESSA É A PEÇA QUE FALTAVA PARA ELES CRESCEREM! */
+    display: flex;
+    flex-direction: column; 
+    gap: 8px; 
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+/* 2. Deixando o ícone maior */
+.icone {
+    font-size: 36px; /* Tamanho do ícone */
+    transition: all 0.3s ease;
+}
+
+/* 3. A MÁGICA: Quando o botão ganha a classe .ativo, o que acontece com o ícone? */
+.botao.ativo .icone {
+    font-variation-settings: 'FILL' 1; /* Preenche o ícone (ele deixa de ser só o contorno) */
+    color: #00a8e8; /* Deixa o ícone azul */
+}
+
+/* 4. (Opcional) Ajustando o fundo do botão ativo para ficar mais suave */
+.botao.ativo {
+    background-color: #262626; /* Fica só um pouquinho mais claro que o normal */
+    border-color: #00a8e8; /* A borda fica azul */
+}
+
+
+/* --- ESTILOS DO SPOTIFY --- */
+
+/* Transforma o card do Spotify em uma coluna centralizada */
+.spotify {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza tudo verticalmente */
+    align-items: center;     /* Centraliza tudo horizontalmente */
+    padding: 30px;
+    gap: 20px; /* Espaço entre a capa, o texto e os botões */
+}
+
+/* 1. Capa do Álbum */
+.capa-album img {
+    width: 220px; 
+    height: 220px;
+    border-radius: 15px; /* Bordas arredondadas na imagem */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6); /* Uma sombra legal para dar profundidade */
+    object-fit: cover; /* Garante que a imagem não fique esticada */
+}
+
+/* 2. Textos */
+.info-musica {
+    text-align: center;
+}
+
+.titulo-musica {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.artista {
+    font-size: 18px;
+    color: #b3b3b3; /* Cinza clássico do Spotify */
+}
+
+/* 3. Barra de Progresso */
+.progresso-container {
+    display: flex;
+    align-items: center;
+    width: 90%; /* Não deixa a barra encostar nas bordas do card */
+    gap: 15px;
+    font-size: 14px;
+    color: #b3b3b3;
+}
+
+.barra-progresso {
+    flex: 1; /* Faz a barra preencher todo o espaço do meio */
+    height: 6px;
+    background-color: #4d4d4d; /* Cor do fundo da barra */
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progresso-atual {
+    width: 35%; /* Fingindo que a música está em 35% */
+    height: 100%;
+    background-color: #1db954; /* Verde oficial do Spotify! */
+    border-radius: 3px;
+}
+
+/* 4. Controles */
+.controles-player {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.btn-controle {
+    font-size: 45px;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s; /* Animação suave */
+}
+
+/* Efeito ao passar o mouse por cima dos botões */
+.btn-controle:hover {
+    transform: scale(1.1); /* Dá uma leve crescida no botão */
+    color: #1db954; /* Fica verde ao passar o mouse */
+}
+
+.btn-play {
+    font-size: 70px; /* O play é sempre o destaque! */
+    color: #1db954;
+}

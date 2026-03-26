@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Smart Display</title>
+    <link rel="stylesheet" href="/styles/style.css"> 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+    <div class="dashboard">
+        
+        <div class="coluna-esquerda">
+            
+            <div class="card dia-clima">
+                <div class="info-data-hora">
+                    <div id="relogio" class="hora">00:00</div>
+                    <div id="data" class="data">Carregando...</div>
+                </div>
+                
+                <div class="info-clima">
+                    <span id="icone-clima" class="material-symbols-outlined icone-gigante">cloud</span>
+                    <div id="temperatura" class="temperatura">--°C</div>
+                </div>
+            </div>
+            
+            <div class="card lembretes">
+                <h2>Lembretes</h2>
+            </div>
+            
+            <div class="container-botoes">
+                <div class="card botao">
+                    <span class="material-symbols-outlined icone">lightbulb</span>
+                    <span>Luz</span>
+                </div>
+
+                <div class="card botao">
+                    <span class="material-symbols-outlined icone">bluetooth</span>
+                    <span>Bluetooth</span>
+                </div>
+            </div>
+
+        </div> 
+        <div class="coluna-direita">
+            <div class="card spotify">
+                
+                <div class="capa-album">
+                    <img src="https://misc.scdn.co/liked-songs/liked-songs-300.png" alt="Capa do Álbum">
+                </div>
+
+                <div class="info-musica">
+                    <h3 class="titulo-musica">Nome da Música</h3>
+                    <p class="artista">Nome do Artista</p>
+                </div>
+
+                <div class="progresso-container">
+                    <div class="tempo">1:20</div>
+                    <div class="barra-progresso">
+                        <div class="progresso-atual"></div>
+                    </div>
+                    <div class="tempo">3:45</div>
+                </div>
+
+                <div class="controles-player">
+                    <span class="material-symbols-outlined btn-controle">skip_previous</span>
+                    <span id="btn-play" class="material-symbols-outlined btn-controle btn-play" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                    <span class="material-symbols-outlined btn-controle">skip_next</span>
+                </div>
+
+            </div>
+        </div>
+        </div> <script src="scripts.js"></script>
+</body>
+</html>
